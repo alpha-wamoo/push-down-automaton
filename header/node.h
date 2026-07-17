@@ -2,12 +2,15 @@
 #include <stdlib.h>
 #include <stdbool.h>
 
-typedef struct node_t {
-    char symbol;
-    node_t *next;
-} node_t;
+#define NODE_NULL _NODE_NULL
 
-extern node_t *NODE_NULL;
+struct node_t {
+    char symbol;
+    struct node_t *next;
+};
+typedef struct node_t node_t;
+
+extern node_t *_NODE_NULL;
 
 /**
  * @param str ノード配列を生成する文字列

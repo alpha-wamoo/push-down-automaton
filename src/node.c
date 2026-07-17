@@ -1,7 +1,8 @@
 #include "../header/node.h"
 
-node_t *NODE_NULL = &(node_t){
-    .symbol = '\0'
+node_t *_NODE_NULL = &(node_t){
+    .symbol = '\0',
+    .next = (void*)0
 };
 
 node_t *node_nodesFromStr(char str[], unsigned int size){
@@ -11,7 +12,7 @@ node_t *node_nodesFromStr(char str[], unsigned int size){
             .symbol = str[i]
         };
         if(i > 0) newNode.next = &nodes[i - 1];
-        else newNode.next = (void*)0;
+        else newNode.next = _NODE_NULL;
         nodes[i] = newNode;
     }
     return nodes;

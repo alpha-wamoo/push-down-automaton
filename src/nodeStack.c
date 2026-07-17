@@ -12,14 +12,14 @@ void nodeStack_push(nodeStack_t *nodeStack, node_t *node){
 }
 
 node_t *nodeStack_pop(nodeStack_t *nodeStack){
-    if(!nodeStack->top) return (void*)0;
+    if(!nodeStack->top) return NODE_NULL;
     nodeStack->top--;
     node_t *retNode = nodeStack->stack[nodeStack->top];
-    nodeStack->stack[nodeStack->top] = (void*)0;
+    nodeStack->stack[nodeStack->top] = NODE_NULL;
     return retNode;
 }
 
 node_t *nodeStack_peek(nodeStack_t *nodeStack){
-    if(!nodeStack->top) return (void*)0;
+    if(!nodeStack->top) return NODE_NULL;
     return nodeStack->stack[nodeStack->top - 1];
 }
