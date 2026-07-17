@@ -1,10 +1,11 @@
 #!/bin/bash
 
 TARGETS="main.c src/*.c"
+OTHER_MODULES="depth_print/*.c"
 
 compile () {
     gcc -c $TARGETS
-    gcc $TARGETS -o main.exe
+    gcc $TARGETS $OTHER_MODULES -o main.exe
 }
 
 compile
